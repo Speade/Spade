@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff8fb1,#ffc8dd,#ffe5ec);
+}
+
+/* Panel */
+
+.panel{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    transition:1s;
+}
+
+#panel2{
+    left:100%;
+}
+
+/* Card */
+
+.card{
+    width:340px;
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    animation:pop 1s;
+}
+
+h1{
+    color:#ff4d6d;
+    margin-bottom:15px;
+}
+
+p{
+    color:#555;
+    line-height:1.7;
+}
+
+/* Button */
+
+.btn{
+    margin-top:25px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    font-size:18px;
+    color:white;
+    cursor:pointer;
+    background:linear-gradient(45deg,#ff4d6d,#ff7aa2);
+    box-shadow:0 8px 20px rgba(255,77,109,.4);
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+}
+
+.btn:active{
+    transform:scale(.95);
+}
+
+/* Heart */
+
+.heart{
+    position:absolute;
+    color:#ff4d6d;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+}
+
+@keyframes pop{
+    from{
+        transform:scale(.8);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+/* Foto */
+
+.photo{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid #ff7aa2;
+    margin-bottom:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PANEL 1 -->
+
+<div class="panel" id="panel1">
+
+<div class="card">
+
+<img src="https://via.placeholder.com/150"
+class="photo">
+
+<h1>🎂 Happy Birthday 🎂</h1>
+
+<p>
+Hari ini adalah hari spesial seseorang yang membuat dunia sedikit lebih berwarna.
+Semoga semua mimpi, tawa, dan kebahagiaan selalu menemanimu.
+</p>
+
+<button class="btn" onclick="nextPanel()">
+🎁 Buka Hadiah
+</button>
+
+</div>
+
+</div>
+
+<!-- PANEL 2 -->
+
+<div class="panel" id="panel2">
+
+<div class="card">
+
+<h1>❤️ Untuk Kamu ❤️</h1>
+
+<p id="text">
+Terima kasih sudah menjadi orang yang luar biasa.
+Semoga umur yang baru membawa kesehatan,
+kesuksesan, dan banyak momen indah.
+Jangan pernah berhenti tersenyum ya. ✨
+</p>
+
+<button class="btn" onclick="showLove()">
+💖 Klik Lagi
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function nextPanel(){
+
+document.getElementById("panel1").style.left="-100%";
+document.getElementById("panel2").style.left="0";
+
+confetti();
+
+}
+
+function showLove(){
+
+document.getElementById("text").innerHTML=
+"🎉 Selamat Ulang Tahun! 🎂<br><br>Semoga semua harapanmu terkabul, langkahmu selalu dimudahkan, dan setiap hari dipenuhi kebahagiaan. ❤️✨";
+
+confetti();
+
+}
+
+function confetti(){
+
+for(let i=0;i<40;i++){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML=["❤️","💖","💕","💗"][Math.floor(Math.random()*4)];
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(15+Math.random()*25)+"px";
+
+h.style.animationDuration=(3+Math.random()*4)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},7000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
